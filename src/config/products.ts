@@ -141,16 +141,82 @@ export const products: Product[] = [
       { q: "Which material are the sprockets made from?", a: "EN8." },
       { q: "Can you make a sprocket from my sample or drawing?", a: "Yes. Send a drawing, a photo or the old sprocket, and it can be manufactured to match." },
     ],
-    related: ["pulleys", "shafts", "hubs", "bushes", "combine-harvester-components", "custom-cnc-components"],
+    related: ["kaim-sets", "pulleys", "shafts", "hubs", "bushes", "combine-harvester-components", "custom-cnc-components"],
     ctaText:
       "Need simplex sprockets in bulk? Send the chain pitch, tooth count and construction — or a photo of the old sprocket — and DISHA GEARWORKS will confirm the bore and send a quotation.",
+  },
+  {
+    slug: "kaim-sets",
+    title: "Kaim Sets",
+    heading: "Kaim Sets for Agricultural Machinery",
+    description:
+      "EN8 28-tooth kaim sets with a choice of 30 mm or 35 mm bore and No. 5 or No. 6 pin (killi), made to sample, drawing or requirement.",
+    image: "/images/products/sprockets.jpg",
+    imageAlt:
+      "28-tooth kaim set for agricultural machinery manufactured by DISHA GEARWORKS, Punjab India",
+    metaTitle: "Kaim Set Manufacturer – 28 Teeth, 30/35 mm Bore | DISHA GEARWORKS",
+    metaDescription:
+      "EN8 28-tooth kaim sets with 30 mm or 35 mm bore and No. 5 or No. 6 pin (killi), made to sample, drawing or requirement in Punjab, India.",
+    keywords: [
+      "kaim set manufacturer",
+      "kaim set 28 teeth",
+      "EN8 kaim set",
+      "agricultural machinery kaim set",
+      "kaim set manufacturer Punjab",
+    ],
+    fullDescription: [
+      "DISHA GEARWORKS manufactures kaim sets for agricultural machinery, supplied as standard items or made to a buyer's drawing or sample for OEMs, distributors, exporters and the replacement market.",
+      "Kaim sets are made in 28 teeth from EN8, with a choice of 30 mm or 35 mm bore and a No. 5 or No. 6 pin (killi). Share the bore and pin size you need, or send the old part as a sample, and it can be matched.",
+      "Each part is inspected before dispatch. For a quotation, share the bore, pin (killi) size and quantity, or send a photo or sample.",
+    ],
+    specs: [
+      { label: "Product type", value: "Kaim sets" },
+      { label: "Teeth", value: "28 teeth" },
+      { label: "Bore", value: "30 mm or 35 mm" },
+      { label: "Pin (killi)", value: "No. 5 or No. 6" },
+      { label: "Material", value: "EN8" },
+      { label: "Manufacturing basis", value: "Standard range, or as per sample / drawing" },
+      { label: "Target buyers", value: "OEMs, distributors, exporters and replacement market" },
+    ],
+    features: [
+      "28 teeth",
+      "30 mm or 35 mm bore",
+      "No. 5 or No. 6 pin (killi)",
+      "EN8 material",
+      "Made to sample or drawing",
+      "Inspection before dispatch",
+    ],
+    applications: [
+      "Agricultural machinery",
+      "OEM assembly supply",
+      "Replacement / spare-part supply",
+      "Distributor and export bulk supply",
+    ],
+    materials: [
+      "EN8 material",
+      "28-tooth kaim sets with 30 mm or 35 mm bore",
+      "No. 5 or No. 6 pin (killi)",
+      "Inspection before dispatch",
+    ],
+    customManufacturing:
+      "Kaim sets can be manufactured to your drawing or sample. Share the bore (30 or 35 mm), the pin (killi) size (No. 5 or No. 6) and quantity, or send a photo or the old part, for a quotation.",
+    faqs: [
+      { q: "How many teeth do the kaim sets have?", a: "28 teeth." },
+      { q: "What bore options are available?", a: "30 mm or 35 mm." },
+      { q: "Which pin (killi) sizes are available?", a: "No. 5 or No. 6." },
+      { q: "Which material are the kaim sets made from?", a: "EN8." },
+      { q: "Can you make a kaim set from my sample?", a: "Yes. Send a photo, drawing or the old part, and it can be manufactured to match." },
+    ],
+    related: ["sprockets", "speed-changer", "shafts", "combine-harvester-components"],
+    ctaText:
+      "Need kaim sets? Send the bore, pin (killi) size and quantity — or a photo of the old part — and request a quote from DISHA GEARWORKS.",
   },
   {
     slug: "pulleys",
     title: "Pulleys",
     heading: "Cast Iron Pulleys for Combine Harvesters and Agricultural Machinery",
     description:
-      "Cast iron single-groove V-belt (2.5\"–14\" OD) and double-belt drive (3\"–9\" OD) pulleys, each with its own belt profiles and set bores. Also E-belt drive pulleys (10–16\" OD, taper bore), plus flat-belt and three-groove pulleys to drawing or sample.",
+      "Cast iron single-groove V-belt (2.5\"–14\" OD) and double-belt drive (3\"–9\" OD) pulleys, each with its own belt profiles and set bores. Also E-belt drive (10–16\" OD, taper bore) and engine pulleys (10–12\"), plus flat-belt and three-groove pulleys to drawing or sample.",
     image: "/images/products/pulleys.jpg",
     imageAlt:
       "Cast iron pulley for combine harvester manufactured by DISHA GEARWORKS in Punjab, India",
@@ -211,6 +277,14 @@ export const products: Product[] = [
           { label: "Balancing", value: "Available on request" },
         ],
       },
+      {
+        heading: "Engine pulleys",
+        intro:
+          "A separate option, made in three sizes. Specifications and availability differ by pulley type — confirm your requirement when enquiring.",
+        specs: [
+          { label: "Sizes", value: "10, 11 and 12 inch" },
+        ],
+      },
     ],
     features: [
       "Single-groove V-belt pulleys, 2.5\" to 14\" OD",
@@ -237,7 +311,8 @@ export const products: Product[] = [
     customManufacturing:
       "Flat-belt and three-groove pulleys are also manufactured, including to your drawing or sample. Sizes beyond the standard single-groove and double-belt ranges are made to your sample or drawing, to the belt profile, outside diameter, groove count, bore and keyway you need. Share a sample photo or measurements for a faster quotation.",
     faqs: [
-      { q: "What types of pulleys do you manufacture?", a: "Single-groove V-belt, double-belt drive and E-belt drive pulleys, plus flat-belt and three-groove pulleys. Flat-belt and three-groove pulleys can also be made to your drawing or sample." },
+      { q: "What types of pulleys do you manufacture?", a: "Single-groove V-belt, double-belt drive, E-belt drive and engine pulleys, plus flat-belt and three-groove pulleys. Flat-belt and three-groove pulleys can also be made to your drawing or sample." },
+      { q: "Do you make engine pulleys?", a: "Yes, as a separate option in 10, 11 and 12 inch sizes. Confirm your requirement when you enquire." },
       { q: "What single-groove outside diameters and belt profiles are available?", a: "Single-groove pulleys from 2.5 to 5 inch come in A and B profiles; 6 to 14 inch come in A, B and C profiles." },
       { q: "What single-groove bore options are there?", a: "On 2.5 to 5 inch pulleys: a pilot, 15 mm or 20 mm bore. On 6 to 14 inch pulleys: a pilot, 25, 30, 35, 40 or 45 mm bore. These are the set bore choices for single-groove pulleys." },
       { q: "Do you make double-belt drive pulleys?", a: "Yes, as a separate line. They come in outside diameters from 3 to 9 inch (in half-inch steps), in B profile (3 to 9 inch) and C profile (4 to 9 inch), with a pilot, 25, 30 or 35 mm bore. Sizes are paired to your requirement — for example a 9-inch with a 7-inch. Specifications and availability differ by pulley type; confirm the required dimensions and belt profile when enquiring." },
@@ -362,6 +437,7 @@ export const products: Product[] = [
     ],
     specs: [
       { label: "Product type", value: "Complete 5 Speed GDR Gearbox full assembly" },
+      { label: "Variants", value: "Simple and 4x4" },
       { label: "Application", value: "Combine harvester applications in India" },
       { label: "Included parts", value: "Full assembly with gears, shafts, bearings, housing and related components as per requirement" },
       { label: "Gear material", value: "20MnCr5 / EN8 as per component requirement" },
@@ -397,6 +473,7 @@ export const products: Product[] = [
       "DISHA GEARWORKS can manufacture and supply 5 Speed GDR Gearbox assemblies as per sample, drawing or custom order requirement. Buyers can share product photos, old samples, technical drawings or application details for quotation.",
     faqs: [
       { q: "Do you manufacture 5 Speed GDR Gearbox assemblies for combine harvesters?", a: "Yes. DISHA GEARWORKS manufactures 5 Speed GDR Gearbox full assemblies for Indian combine harvester applications." },
+      { q: "Which variants are available?", a: "Two variants are made: Simple and 4x4. Confirm which one you need when you enquire." },
       { q: "What materials are used in the gearbox?", a: "Gears are made using 20MnCr5 and EN8 as per requirement, shafts are made in EN8 and the housing is cast iron." },
       { q: "Is the gearbox tested before dispatch?", a: "Yes. Gearbox and reduction assemblies are tested before dispatch as part of the quality process." },
       { q: "Can you manufacture as per sample or drawing?", a: "Yes. Manufacturing can be done as per sample, drawing and custom requirement." },
@@ -433,6 +510,7 @@ export const products: Product[] = [
     ],
     specs: [
       { label: "Product type", value: "4 Speed GDR Gearbox full assembly" },
+      { label: "Variants", value: "Simple and 4x4" },
       { label: "Configuration", value: "3 forward gears and 1 reverse gear" },
       { label: "Application", value: "Combine harvester applications in India" },
       { label: "Included parts", value: "Complete assembly as per requirement" },
@@ -468,6 +546,7 @@ export const products: Product[] = [
       "DISHA GEARWORKS can manufacture 4 Speed GDR Gearbox assemblies as per sample, drawing and custom requirement. This is useful for old/discontinued applications, replacement needs and bulk supply enquiries.",
     faqs: [
       { q: "What is the configuration of the 4 Speed GDR Gearbox?", a: "The provided configuration is 3 forward gears and 1 reverse gear." },
+      { q: "Which variants are available?", a: "Two variants are made: Simple and 4x4. Confirm which one you need when you enquire." },
       { q: "Is it used in combine harvesters?", a: "Yes. It is manufactured for Indian combine harvester applications." },
       { q: "What materials are used?", a: "Gears are made from 20MnCr5/EN8 as per requirement, shafts from EN8 and housing from cast iron." },
       { q: "Can you supply for OEM and export orders?", a: "Yes. OEM and export buyers are a main focus, along with dealers and replacement market customers." },
@@ -488,7 +567,7 @@ export const products: Product[] = [
       "Reduction body full assembly for combine harvester front wheel by DISHA GEARWORKS, Punjab India",
     metaTitle: "Reduction Body Assembly Manufacturer for Combine Harvesters | DISHA GEARWORKS",
     metaDescription:
-      "Reduction body assembly for combine harvester front wheels with 20MnCr5 gears, EN8 shafts, bearings and tested dispatch quality.",
+      "Reduction body assembly for combine harvester front wheels in Small-head (2210 bearing) and Large-head (6310 bearing) body variants, with brake drum or disc brake options, 20MnCr5 gears and EN8 shafts.",
     keywords: [
       "reduction body assembly",
       "combine harvester reduction body",
@@ -499,6 +578,7 @@ export const products: Product[] = [
     fullDescription: [
       "DISHA GEARWORKS manufactures Reduction Body Full Assemblies for combine harvester front wheel applications. As provided, the assembly is used in a set of two, with one reduction body on each side of the front wheels. This product is important for buyers who need reliable speed reduction, braking support and power transfer performance in agricultural field conditions.",
       "The assembly can be supplied as a complete unit or as the body only, depending on buyer requirement. The complete assembly may include housing, bearings, reduction body, hubs and related parts as per order requirement. The body/housing material is mild steel as provided, gears are manufactured using 20MnCr5 and shafts are manufactured in EN8. Bearings are included when the assembly is ordered as a full unit.",
+      "Two body variants are made: a Small-head body, which takes a 2210 bearing, and a Large-head body, which takes a 6310 bearing. Both body variants are available with either a brake drum (one common drum size) or a disc brake in 10, 11, 12, 13 or 14 inch disc diameter. Tell us the body variant and brake you need when enquiring, and we will confirm the configuration.",
       "Reduction body assemblies are tested before dispatch, and individual parts are inspected using measuring instruments such as vernier, micrometer, bore gauge, height gauge and custom measuring gauges where required. Surface finish can include machined and painted finish as per component requirement.",
       "Buyers should share the sample, product photo, side requirement, assembly details and quantity requirement for accurate quotation.",
     ],
@@ -507,6 +587,8 @@ export const products: Product[] = [
       { label: "Application area", value: "Front wheel application in combine harvesters" },
       { label: "Set information", value: "Used as set of 2, one on each side, as provided" },
       { label: "Available as", value: "Complete assembly or body only" },
+      { label: "Body variants", value: "Small-head body (2210 bearing) or Large-head body (6310 bearing)" },
+      { label: "Brake options", value: "Brake drum (one common size), or disc brake (10, 11, 12, 13 or 14 inch disc diameter)" },
       { label: "Included parts", value: "Housing, bearing, reduction body, hubs and related parts as per requirement" },
       { label: "Body / housing material", value: "Mild steel" },
       { label: "Gear material", value: "20MnCr5" },
@@ -514,12 +596,31 @@ export const products: Product[] = [
       { label: "Main function", value: "Speed reduction, braking support and power transfer" },
       { label: "Testing", value: "Tested before dispatch" },
     ],
+    secondarySpecs: [
+      {
+        heading: "Body variants",
+        intro: "The reduction body is made in two variants, each identified by its bearing.",
+        specs: [
+          { label: "Small-head body", value: "2210 bearing" },
+          { label: "Large-head body", value: "6310 bearing" },
+        ],
+      },
+      {
+        heading: "Brake options",
+        intro:
+          "Both body variants are available with either brake option. The brake drum is one common size (the drum diameter is not specified); for the disc brake, the sizes are the disc diameter.",
+        specs: [
+          { label: "Brake drum", value: "One common size" },
+          { label: "Disc brake", value: "10, 11, 12, 13 or 14 inch disc diameter" },
+        ],
+      },
+    ],
     features: [
+      "Small-head and Large-head body variants",
+      "Brake drum or disc brake options",
       "Complete assembly or body-only supply",
       "Front wheel combine harvester application",
       "20MnCr5 gears and EN8 shafts",
-      "Bearings included in complete assembly",
-      "Machined and painted finish options",
       "Tested before dispatch",
     ],
     applications: [
@@ -540,6 +641,8 @@ export const products: Product[] = [
     faqs: [
       { q: "Where is the reduction body used?", a: "As provided, it is used at the front wheels of combine harvesters, usually as a set of two." },
       { q: "Can you supply the complete assembly?", a: "Yes. It can be supplied as a complete assembly or as the body only." },
+      { q: "Which body variants are available?", a: "Two: a Small-head body, which takes a 2210 bearing, and a Large-head body, which takes a 6310 bearing." },
+      { q: "What brake options are available?", a: "Both body variants are available with either a brake drum (one common drum size) or a disc brake in 10, 11, 12, 13 or 14 inch disc diameter." },
       { q: "What materials are used?", a: "The body/housing is mild steel, gears are 20MnCr5 and shafts are EN8 as provided." },
       { q: "Are bearings included?", a: "Bearings are included when ordered as a complete assembly." },
       { q: "Is it tested before dispatch?", a: "Yes. Assemblies are tested before dispatch." },
@@ -553,7 +656,7 @@ export const products: Product[] = [
     title: "Speed Changer",
     heading: "Speed Changer Manufacturer for Combine Harvesters",
     description:
-      "Cast iron speed changer for combine harvesters — available as a complete assembly or as individual parts. One main size and variant; minor changes may apply to suit your machine.",
+      "Cast iron speed changer for combine harvesters — available as a complete assembly or as individual parts, in 135, 136 and 137 mm diameters. Minor changes may apply to suit your machine.",
     image: "/images/products/speed-changer.webp",
     imageContain: true,
     imageAlt:
@@ -570,7 +673,7 @@ export const products: Product[] = [
     ],
     metaTitle: "Combine Harvester Speed Changer Manufacturer, India | DISHA GEARWORKS",
     metaDescription:
-      "DISHA GEARWORKS manufactures cast iron speed changers for combine harvesters in Punjab, India — complete assemblies and individual parts. One main size and variant; share your machine details to confirm the configuration.",
+      "DISHA GEARWORKS manufactures cast iron speed changers for combine harvesters in Punjab, India — complete assemblies and individual parts, in 135, 136 and 137 mm diameters. Share your machine details to confirm the configuration.",
     keywords: [
       "combine harvester speed changer",
       "speed changer manufacturer",
@@ -580,13 +683,14 @@ export const products: Product[] = [
     ],
     fullDescription: [
       "DISHA GEARWORKS manufactures speed changers for combine harvesters. The unit is supplied as a complete speed changer assembly, and individual speed changer parts are also available.",
-      "The speed changer is made in cast iron. We manufacture one main size and variant. Minor changes may be required depending on the machine, so please share your requirements and we will confirm the right configuration.",
+      "The speed changer is made in cast iron and is available in 135, 136 and 137 mm diameters. Minor changes may be required depending on the machine, so please share your requirements and we will confirm the right configuration.",
       "When enquiring, tell us whether you need a complete assembly or an individual part, along with your machine details and quantity. A photograph, sample or drawing, where available, helps us confirm the configuration or the part you need.",
     ],
     specs: [
       { label: "Product type", value: "Speed changer — complete assembly or individual parts" },
       { label: "Material", value: "Cast iron" },
-      { label: "Range", value: "One main size and variant (minor changes to suit the machine)" },
+      { label: "Available diameters", value: "135, 136 and 137 mm" },
+      { label: "Range", value: "Minor changes to suit the machine" },
       { label: "Supply", value: "Complete assembly and individual speed changer parts" },
       { label: "Manufacturing basis", value: "As per machine requirement, sample or drawing" },
     ],
@@ -594,7 +698,7 @@ export const products: Product[] = [
       eyebrow: "Enquiries",
       heading: "Speed Changer Enquiries",
       intro:
-        "We supply the complete speed changer assembly as well as individual speed changer parts. We manufacture one main size and variant; minor changes may be required depending on the machine, so please share your requirements so we can confirm the right configuration.",
+        "We supply the complete speed changer assembly as well as individual speed changer parts, in 135, 136 and 137 mm diameters. Minor changes may be required depending on the machine, so please share your requirements so we can confirm the right configuration.",
       sendItems: [
         "Whether you need a complete assembly or an individual part",
         "Your machine details and the quantity required",
@@ -614,7 +718,7 @@ export const products: Product[] = [
       "Complete speed changer assembly",
       "Individual speed changer parts available",
       "Cast iron construction",
-      "One main size and variant",
+      "135, 136 and 137 mm diameters",
       "Minor changes to suit your machine",
       "Made to your machine requirement, sample or drawing",
     ],
@@ -629,11 +733,11 @@ export const products: Product[] = [
       "Made to your machine requirement, sample or drawing",
     ],
     customManufacturing:
-      "We manufacture one main size and variant. Minor changes may be required depending on the machine, so share your machine details and a photograph, sample or drawing, and we will confirm the complete assembly or the individual part you need.",
+      "We make the speed changer in 135, 136 and 137 mm diameters. Minor changes may be required depending on the machine, so share your machine details and a photograph, sample or drawing, and we will confirm the complete assembly or the individual part you need.",
     faqs: [
       { q: "Do you sell the complete speed changer or individual parts?", a: "Both. DISHA GEARWORKS supplies the complete speed changer assembly and individual speed changer parts." },
       { q: "What material is the speed changer made from?", a: "Cast iron." },
-      { q: "Do you make different sizes?", a: "We manufacture one main size and variant. Minor changes may be required depending on the machine, so please share your requirements to confirm the configuration." },
+      { q: "What diameters are available?", a: "The speed changer is available in 135, 136 and 137 mm diameters. Minor changes may be required depending on the machine, so please share your requirements to confirm the configuration." },
       { q: "What should I send for a quotation?", a: "Let us know whether you need a complete assembly or an individual part, your machine details and quantity, and send a photograph, sample or drawing where available." },
     ],
     related: ["pulleys", "shafts", "bearing-housings", "combine-harvester-components", "custom-cnc-components"],
@@ -954,8 +1058,10 @@ export const products: Product[] = [
     fullDescription: [
       "DISHA GEARWORKS manufactures custom sleeves for agricultural machinery, gearbox, shaft mounting and bearing support applications. Sleeves are produced as per sample, drawing and custom requirement.",
       "Sleeves are generally used for spacing, alignment, protection and support in rotating or mounted assemblies. DISHA GEARWORKS can manufacture sleeves as per sample, drawing, worn-out part or custom requirement for OEMs, exporters, dealers and replacement market buyers.",
+      "Alongside fully custom sleeves, DISHA GEARWORKS makes thresher sleeves and gaidrum sleeves in standard outside diameters with a choice of bore at each end. Standard sizes are listed in the specifications below; other sizes can be made to sample or drawing.",
       "Send your sleeve sample, drawing, ID/OD, length, material and application details for quotation. Each custom part is inspected before dispatch using measuring tools such as vernier, micrometer, bore gauge, height gauge and custom gauges where required.",
     ],
+    specsHeading: "Custom sleeves (made to requirement)",
     specs: [
       { label: "Product type", value: "Custom sleeves" },
       { label: "Sleeve types", value: "Shaft, spacer, bearing or gearbox sleeves as per requirement" },
@@ -965,6 +1071,36 @@ export const products: Product[] = [
       { label: "Surface finish", value: "As per requirement" },
       { label: "Applications", value: "Gearbox, shaft mounting, bearing support and custom agricultural machinery assemblies" },
       { label: "Manufacturing basis", value: "As per sample, drawing and custom requirement" },
+    ],
+    secondarySpecs: [
+      {
+        heading: "Thresher sleeves",
+        intro:
+          "Made in three outside diameters, with the bore at each end selected from the standard options below. Dimensions are the outside diameter and the bore at each end, in millimetres.",
+        specs: [
+          { label: "Outside diameter", value: "75, 76 or 77 mm" },
+          { label: "Bore (each end)", value: "40, 45 or 55 mm" },
+          {
+            label: "Bore combinations (end 1 – end 2)",
+            value: "40–40, 45–45, 55–55, 45–55 or 40–45 mm",
+          },
+          { label: "Manufacturing basis", value: "Standard sizes above, or as per sample / drawing" },
+        ],
+      },
+      {
+        heading: "Gaidrum sleeves",
+        intro:
+          "Made in three outside diameters, with the bore at each end selected from the standard options below. Dimensions are the outside diameter and the bore at each end, in millimetres.",
+        specs: [
+          { label: "Outside diameter", value: "120, 121 or 122 mm" },
+          { label: "Bore (each end)", value: "40, 45 or 55 mm" },
+          {
+            label: "Bore combinations (end 1 – end 2)",
+            value: "40–40, 45–45, 55–55 or 45–55 mm",
+          },
+          { label: "Manufacturing basis", value: "Standard sizes above, or as per sample / drawing" },
+        ],
+      },
     ],
     features: [
       "Custom sleeve manufacturing",
@@ -990,7 +1126,8 @@ export const products: Product[] = [
       "Sleeves can be manufactured as per sample, drawing, ID, OD, length, material, fitment and application requirement. Buyers should share photos or drawings for quotation.",
     faqs: [
       { q: "Do you manufacture custom sleeves?", a: "Yes. Sleeves can be manufactured as per sample, drawing and custom requirement." },
-      { q: "Which sleeve types are available?", a: "Shaft, spacer, bearing and gearbox sleeve applications can be covered as per requirement." },
+      { q: "Which sleeve types are available?", a: "Shaft, spacer, bearing and gearbox sleeve applications can be covered as per requirement. Thresher sleeves and gaidrum sleeves are also made in standard sizes." },
+      { q: "What sizes do thresher and gaidrum sleeves come in?", a: "Thresher sleeves are made in 75, 76 and 77 mm outside diameters, and gaidrum sleeves in 120, 121 and 122 mm, each with a choice of bore at each end. See the specifications above for the standard bore combinations, or send your requirement." },
       { q: "What details are needed for quotation?", a: "ID, OD, length, material, sample photo, drawing and application details are useful." },
       { q: "Can sleeves be made for agricultural machinery?", a: "Yes. Sleeves can be made for agricultural machinery and custom assembly requirements." },
       { q: "Are heat treatment and finish available?", a: "Heat treatment and finish can be confirmed for the specific sleeve as per requirement." },
