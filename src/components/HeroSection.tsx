@@ -81,19 +81,34 @@ export function HeroSection() {
     const sticky = stickyRef.current;
     if (!video || !track || !sticky) return;
 
-    // Prime decoding so iOS Safari allows frame-accurate currentTime seeking.
     video.muted = true;
     video.setAttribute("webkit-playsinline", "true");
-    const primed = video.play();
-    if (primed && typeof primed.then === "function") {
-      primed.then(() => video.pause()).catch(() => {});
-    } else {
-      video.pause();
-    }
+
+    // Lazily start the heavy video download + decode priming only once the user
+    // begins scrolling — the scrub is the only thing that needs the clip. This
+    // stops a multi-MB fetch from starving the hero poster/content at load, so
+    // the page paints fast; `preload="metadata"` still gives us the duration.
+    // (play()/pause() also unlocks frame-accurate currentTime seeking on iOS.)
+    let primeStarted = false;
+    const primeVideo = () => {
+      if (primeStarted) return;
+      primeStarted = true;
+      const p = video.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => video.pause()).catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
 
     let raf = 0;
-    let running = false;
-    const loop = () => {
+    let running = false; // rAF loop currently scheduled
+    let visible = false; // track is on (or near) screen
+    let eased = -1; // last currentTime we eased to (-1 = not yet synced)
+    let lastSeek = -1; // last currentTime we actually asked the decoder to seek to
+
+    // Scroll position → target time in the clip. Null until duration is known.
+    const targetTime = () => {
       const rect = track.getBoundingClientRect();
       // travel = the pinned scroll distance, from stable layout heights so the
       // mobile toolbar collapsing/expanding doesn't make progress jump.
@@ -103,35 +118,81 @@ export function HeroSection() {
       // last 10% so the video is fully done before the hero releases.
       const scrubbed = Math.min(1, progress / 0.9);
       const d = video.duration;
-      if (d && !Number.isNaN(d) && video.readyState >= 2) {
-        const target = scrubbed * (d - 0.05);
-        const diff = target - video.currentTime;
-        video.currentTime += Math.abs(diff) > 0.01 ? diff * 0.25 : diff;
-      }
-      if (running) raf = requestAnimationFrame(loop);
+      if (!d || Number.isNaN(d)) return null;
+      return scrubbed * (d - 0.05);
     };
+
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(raf);
+    };
+    const wake = () => {
+      if (running || !visible) return;
+      running = true;
+      raf = requestAnimationFrame(loop);
+    };
+
+    const loop = () => {
+      const target = targetTime();
+      if (target == null || video.readyState < 2) {
+        // Not scrub-ready yet. Keep waiting a frame only if the clip is already
+        // loading (first scroll happened); otherwise idle so a resting hero at
+        // the top does no per-frame work until a scroll primes the video.
+        if (primeStarted) raf = requestAnimationFrame(loop);
+        else running = false;
+        return;
+      }
+      if (eased < 0) eased = video.currentTime;
+      const diff = target - eased;
+      const settled = Math.abs(diff) <= 0.01;
+      eased = settled ? target : eased + diff * 0.2; // light easing
+
+      // Only issue a seek when the decoder is idle (never queue seeks faster
+      // than it can satisfy them — the main cause of scrub stutter) AND when
+      // the new frame differs enough to be worth decoding (~one frame step).
+      if (!video.seeking && Math.abs(eased - lastSeek) >= 0.03) {
+        lastSeek = eased;
+        video.currentTime = eased;
+      }
+
+      // Keep ticking only while there is work left; otherwise go idle until the
+      // next scroll wakes us — so a resting hero does zero seeking/CPU.
+      if (!settled || video.seeking) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        running = false;
+      }
+    };
+
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !running) {
-          running = true;
-          raf = requestAnimationFrame(loop);
-        } else if (!entry.isIntersecting && running) {
-          running = false;
-          cancelAnimationFrame(raf);
-        }
+        visible = entry.isIntersecting;
+        if (visible) wake();
+        else stop();
       },
       { rootMargin: "200px" }
     );
     io.observe(track);
-    // Reveal the video (fade the poster) on the first scroll — which is also
-    // when scrubbing starts — so the poster stays the LCP until then.
-    const onFirstScroll = () => setScrolled(true);
-    window.addEventListener("scroll", onFirstScroll, { once: true, passive: true });
+
+    const onScroll = () => {
+      primeVideo(); // begin loading the clip on the first scroll, not at page load
+      setScrolled(true); // reveal the video (fade the poster) once scrolling starts
+      wake();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    // Once the lazily-loaded clip is scrub-ready, sync it to the current scroll
+    // position without waiting for another scroll event.
+    const onReady = () => wake();
+    video.addEventListener("loadeddata", onReady);
+
     return () => {
-      running = false;
-      cancelAnimationFrame(raf);
+      stop();
       io.disconnect();
-      window.removeEventListener("scroll", onFirstScroll);
+      video.removeEventListener("loadeddata", onReady);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [active, isLg]);
 
