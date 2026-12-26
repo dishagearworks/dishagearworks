@@ -29,6 +29,19 @@ export const metadata: Metadata = {
   },
 };
 
+// Products featured on the homepage row, by slug and in order. Kept explicit
+// (rather than products.slice(0,4)) so the home feature set can differ from the
+// master list order without affecting the full /products page.
+const FEATURED_SLUGS = [
+  "sprockets",
+  "5-speed-gdr-gearbox-assembly",
+  "pulleys",
+  "bearing-housings",
+];
+const featuredProducts = FEATURED_SLUGS.map(
+  (slug) => products.find((p) => p.slug === slug)
+).filter((p): p is (typeof products)[number] => Boolean(p));
+
 export default function HomePage() {
   return (
     <>
@@ -44,7 +57,7 @@ export default function HomePage() {
             subtitle="A complete range of precision parts and assemblies for combine harvesters and farm equipment."
           />
           <StaggerContainer className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {products.slice(0, 4).map((p, i) => (
+            {featuredProducts.map((p, i) => (
               <StaggerItem key={p.slug} className="h-full">
                 <ProductCard product={p} index={i} />
               </StaggerItem>
