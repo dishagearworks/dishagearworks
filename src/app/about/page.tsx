@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Us | DISHA GEARWORKS",
     description:
-      "A manufacturing legacy since 1976 — precision agricultural machinery components engineered in Nabha, Punjab and trusted by 400+ repeat customers across India and abroad.",
+      "A manufacturing legacy since 1976 — precision agricultural machinery components engineered in Nabha, Punjab and trusted by 400+ repeat customers across India.",
     url: `${siteConfig.url}/about`,
     type: "website",
     images: [siteConfig.ogImage],
@@ -70,7 +70,7 @@ export default function AboutPage() {
       />
       <PageBanner
         title="A manufacturing legacy since 1976"
-        subtitle="Precision agricultural machinery components, engineered in Punjab and trusted across India and beyond."
+        subtitle="Precision agricultural machinery components, engineered in Punjab and trusted across India."
         crumbs={[{ label: "About Us" }]}
       />
 
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 <strong className="text-navy">{siteConfig.name}</strong> is a
                 Punjab-based, trusted manufacturer of precision-engineered
                 components for combine harvesters and agricultural machinery.
-                With nearly 50 years of expertise and more than{" "}
+                With 50 years of expertise and more than{" "}
                 <strong className="text-navy">400 repeat customers</strong>, we
                 are known for quality, consistency and dependable manufacturing.
               </p>
@@ -106,7 +106,7 @@ export default function AboutPage() {
                 We work with carbon steel, alloy steel, stainless steel, cast
                 iron, EN series steels and customer-specified materials —
                 delivering consistent quality and reliable lead times for
-                customers across India and abroad, and building long-term
+                customers across India, and building long-term
                 partnerships founded on trust.
               </p>
             </div>

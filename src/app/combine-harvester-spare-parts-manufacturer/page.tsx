@@ -82,7 +82,7 @@ const materialsList = [
 const whyChoose = [
   "Manufacturing legacy since 1976",
   "Based in Nabha, Punjab, India",
-  `${siteConfig.repeatClients} repeat clients across India and abroad`,
+  `${siteConfig.repeatClients} repeat clients across India`,
   "Specialised in agricultural machinery components",
   "Combine harvester component experience",
   "In-house CNC turning and milling",
@@ -220,7 +220,7 @@ export default function Page() {
             <strong className="text-navy">
               {siteConfig.repeatClients} repeat clients
             </strong>{" "}
-            across India and abroad.
+            across India.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <QuoteButton href="/contact" size="lg">

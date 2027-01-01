@@ -1170,7 +1170,7 @@ export const products: Product[] = [
       { label: "Heat treatment", value: "Available as per component requirement" },
       { label: "Finish options", value: "Machined and painted finish where applicable" },
       { label: "Target buyers", value: "OEMs, exporters, dealers, farmers and replacement buyers" },
-      { label: "Location focus", value: "Punjab, India, export, Europe, Africa" },
+      { label: "Location focus", value: "Made in Punjab, India; export enquiries welcome worldwide" },
     ],
     features: [
       "Wide range of combine harvester parts",

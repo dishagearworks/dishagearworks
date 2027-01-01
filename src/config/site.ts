@@ -22,7 +22,7 @@ export const siteConfig = {
   // customer-facing brand everywhere visible.
   legalName: "Sandeep Industries",
   tagline: "Precision Agricultural Machinery Components",
-  experienceNote: "Nearly 50 Years of Engineering Excellence",
+  experienceNote: "50 Years of Engineering Excellence",
   footerTagline:
     "Precision Components Built for Performance, Trusted for Generations.",
   since: 1976,

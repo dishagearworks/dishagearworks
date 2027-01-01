@@ -66,6 +66,9 @@ export function IsoCertification() {
               certified scope covers the manufacturing of spare parts for
               combine harvesters.
             </p>
+            <p className="mt-3 max-w-2xl text-sm font-semibold text-white">
+              DISHA GEARWORKS is a brand of Sandeep Industries.
+            </p>
 
             <div className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {facts.map((f) => (

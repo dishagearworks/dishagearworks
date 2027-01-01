@@ -11,14 +11,14 @@ import { CheckIcon } from "@/components/icons";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Export Enquiries — Agricultural Machinery Components Supplier",
+  title: "Combine Harvester Spare Parts, Exported from India",
   description:
-    "DISHA GEARWORKS manufactures agricultural machinery components in Punjab, India and welcomes export enquiries, with a focus on European OEMs and dealers. Made as per sample or drawing.",
+    "DISHA GEARWORKS exports combine harvester spare parts from India — sprockets, pulleys, shafts, bearing housings and gearbox assemblies for importers, dealers and machine manufacturers worldwide. ISO 9001:2015 certified, FOB Mundra, made to sample or drawing.",
   alternates: { canonical: "/export" },
   openGraph: {
-    title: "Export & International Buyers | DISHA GEARWORKS",
+    title: "Combine Harvester Spare Parts, Exported from India | DISHA GEARWORKS",
     description:
-      "Agricultural machinery components manufactured in Nabha, Punjab, India — export enquiries welcome. Sample/drawing-based manufacturing for OEMs, dealers and importers.",
+      "Agricultural machinery components manufactured in Nabha, Punjab, India and exported worldwide — sprockets, pulleys, shafts, bearing housings and gearbox assemblies for importers, dealers and machine manufacturers.",
     url: `${siteConfig.url}/export`,
     type: "website",
     images: [siteConfig.ogImage],
@@ -26,41 +26,62 @@ export const metadata: Metadata = {
 };
 
 const exportMessage =
-  "Hello DISHA GEARWORKS, I am an international/export buyer interested in agricultural machinery components. Please share details and a quotation. I can send a sample/drawing/photo.";
+  "Hello DISHA GEARWORKS, I am an export buyer interested in combine harvester spare parts. I can send a drawing, sample or photo with quantity and country. Please share a quotation and lead time.";
 
-// Honest, non-overclaiming export details (no invented countries/Incoterms).
-const details: { title: string; text: string }[] = [
+// Export terms — confirmed with the business. No invented countries or claims;
+// CIF offered on request (road delivery to Nepal is not listed as it is not offered).
+const terms: { title: string; text: string }[] = [
   {
-    title: "Sample & drawing based manufacturing",
-    text: "Send a sample, technical drawing, CAD file or product photo. We can reverse-engineer existing or discontinued parts and manufacture to your specification.",
+    title: "Minimum order",
+    text: "1,000 pieces per part. Gearbox assemblies and first trial orders are quoted separately.",
   },
   {
-    title: "Order quantity",
-    text: "From prototypes and trial orders to regular bulk requirements — quantities are agreed as per your order requirement.",
+    title: "Lead time",
+    text: "About 30 days from advance payment and drawing approval, depending on the part. Confirmed in your quotation.",
   },
   {
-    title: "Lead times",
-    text: "Confirmed for each order based on the component, quantity and finishing required, and shared with your quotation.",
+    title: "Payment",
+    text: "60% advance by bank transfer (T/T), and the remaining 40% before dispatch.",
   },
   {
-    title: "Export-suitable packaging",
-    text: "Components are inspected before dispatch and packed appropriately for the order and destination.",
+    title: "Shipping",
+    text: "FOB Mundra Port, Gujarat. CIF available on request.",
   },
   {
-    title: "Shipping terms",
-    text: "Incoterms and shipping arrangements are discussed and agreed for each enquiry.",
+    title: "Packing",
+    text: "Export packing suited to the part and destination.",
   },
   {
-    title: "Payment terms",
-    text: "Payment terms are discussed and agreed per order.",
+    title: "Documents",
+    text: "Commercial invoice, packing list, transport document and certificate of origin.",
+  },
+  {
+    title: "Registration",
+    text: "Registered Indian exporter (IEC holder).",
   },
 ];
 
 const process = [
-  { step: "01", title: "Enquiry", text: "Share your component, sample, drawing or photo with quantity and application details." },
-  { step: "02", title: "Quotation", text: "We review the requirement and respond with a quotation and lead time." },
-  { step: "03", title: "Production & inspection", text: "Parts are manufactured and inspected before dispatch." },
-  { step: "04", title: "Packing & dispatch", text: "Export-suitable packing and dispatch as per the agreed terms." },
+  {
+    step: "01",
+    title: "Send your requirement",
+    text: "Send a drawing, sample or photo with quantity and country.",
+  },
+  {
+    step: "02",
+    title: "Receive a quotation",
+    text: "Receive a quotation with price and lead time.",
+  },
+  {
+    step: "03",
+    title: "Approve & pay advance",
+    text: "Approve the drawing or sample and pay the 60% advance.",
+  },
+  {
+    step: "04",
+    title: "Manufacture & dispatch",
+    text: "We manufacture and inspect your order, and share photos. After the 40% balance is paid, we pack and dispatch.",
+  },
 ];
 
 export default function ExportPage() {
@@ -71,9 +92,9 @@ export default function ExportPage() {
         "@type": "WebPage",
         "@id": `${siteConfig.url}/export#webpage`,
         url: `${siteConfig.url}/export`,
-        name: "Export & International Buyers | DISHA GEARWORKS",
+        name: "Combine Harvester Spare Parts, Exported from India | DISHA GEARWORKS",
         description:
-          "Agricultural machinery components manufactured in Punjab, India — export enquiries welcome.",
+          "Combine harvester spare parts manufactured in Punjab, India and exported worldwide — export enquiries welcome.",
         inLanguage: "en-IN",
         isPartOf: { "@id": `${siteConfig.url}/#website` },
         about: { "@id": `${siteConfig.url}/#organization` },
@@ -97,7 +118,7 @@ export default function ExportPage() {
 
       <PageBanner
         title="Export & International Buyers"
-        subtitle="Precision agricultural machinery components manufactured in Nabha, Punjab, India — we welcome export enquiries and are actively expanding to international markets."
+        subtitle="Precision agricultural machinery components manufactured in Nabha, Punjab, India — exported to importers and dealers worldwide."
         crumbs={[{ label: "Export" }]}
       />
 
@@ -109,31 +130,23 @@ export default function ExportPage() {
               <span className="h-px w-6 bg-orange" /> International Buyers
             </span>
             <h2 className="font-heading text-3xl font-bold leading-tight text-navy sm:text-4xl">
-              Built in India, ready for export
+              Combine Harvester Spare Parts, Exported from India
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
               <p>
-                Established in <strong className="text-navy">1976</strong>,{" "}
-                <strong className="text-navy">{siteConfig.name}</strong> manufactures
-                sprockets, pulleys, bearing housings, shafts, hubs, flanges, bushes,
-                sleeves, gearbox and reduction assemblies, combine harvester components
-                and custom CNC parts from our works in Nabha, Punjab, India.
+                Manufacturing in Nabha, Punjab since{" "}
+                <strong className="text-navy">1976</strong>. ISO 9001:2015
+                certified. We supply sprockets, pulleys, shafts, bearing
+                housings and gearbox assemblies to importers, dealers and
+                machine manufacturers.
               </p>
               <p>
-                We currently supply customers across India and warmly welcome export
-                enquiries, with a particular focus on European OEMs, dealers and
-                importers. For export, universal components such as sprockets, pulleys,
-                hubs, bushes, shafts and custom CNC parts travel best, while our 4- and
-                5-speed GDR gearbox and reduction assemblies are built for Indian
-                combine harvesters. Every component can be manufactured as per sample,
-                technical drawing or custom requirement.
-              </p>
-              <p>
-                To quote accurately, international buyers can send a sample, technical
-                drawing, CAD file or clear photo, along with the material, quantity, key
-                dimensions and the application. We will respond with a quotation,
-                suitable materials and a lead time so you can plan your sourcing with
-                confidence.
+                Every component can be manufactured as per sample, technical
+                drawing or custom requirement. To quote accurately, send a
+                sample, technical drawing, CAD file or clear photo along with
+                the material, quantity, key dimensions and the application, and
+                we will respond with a quotation, suitable materials and a lead
+                time.
               </p>
               <p>
                 Read more about our work as a{" "}
@@ -155,10 +168,10 @@ export default function ExportPage() {
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
               <QuoteButton href="/contact" size="lg">
-                Request a Quote
+                Request an Export Quote
               </QuoteButton>
               <WhatsAppButton size="lg" message={exportMessage}>
-                Send on WhatsApp
+                Send Drawing on WhatsApp
               </WhatsAppButton>
             </div>
           </FadeIn>
@@ -167,11 +180,12 @@ export default function ExportPage() {
             <ul className="grid gap-3 rounded-2xl border border-navy/10 bg-steel-light/50 p-6 sm:p-8">
               {[
                 "Manufacturer since 1976, 400+ repeat customers",
+                "ISO 9001:2015 certified quality management system",
                 "Sample, drawing and custom-size manufacturing",
                 "Reverse engineering of old / discontinued parts",
                 "In-house machining, MIG/ARC welding, assembly and casting",
                 "Inspected before dispatch",
-                "Export enquiries welcome — Europe and beyond",
+                "Export enquiries welcome — importers and dealers worldwide",
               ].map((h) => (
                 <li key={h} className="flex items-start gap-2.5 text-sm text-navy">
                   <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
@@ -183,13 +197,39 @@ export default function ExportPage() {
         </div>
       </section>
 
-      {/* How export orders work */}
+      {/* Export terms */}
       <section className="bg-steel-light py-16 sm:py-20">
         <div className="container-x">
           <SectionHeading
-            eyebrow="How We Work"
-            title="A clear process for international orders"
-            subtitle="From first enquiry to dispatch, every step is confirmed in writing."
+            eyebrow="Export Terms"
+            title="Clear terms for international orders"
+            subtitle="Confirmed for each order in your quotation."
+          />
+          <StaggerContainer className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {terms.map((t) => (
+              <StaggerItem key={t.title}>
+                <div className="h-full rounded-2xl border border-navy/10 bg-white p-6 shadow-card">
+                  <h3 className="flex items-start gap-2.5 font-heading text-base font-semibold text-navy">
+                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+                    {t.title}
+                  </h3>
+                  <p className="mt-2 pl-[26px] text-sm leading-relaxed text-slate-600">
+                    {t.text}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* How to order */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="How to Order"
+            title="From first enquiry to dispatch"
+            subtitle="A clear, confirmed process for every export order."
           />
           <ol className="reveal-stagger mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((p) => (
@@ -206,30 +246,6 @@ export default function ExportPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Export details */}
-      <section className="bg-white py-16 sm:py-20">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="Export Details"
-            title="What international buyers should know"
-          />
-          <StaggerContainer className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {details.map((d) => (
-              <StaggerItem key={d.title}>
-                <div className="h-full rounded-2xl border border-navy/10 bg-steel-light/40 p-6">
-                  <h3 className="font-heading text-base font-semibold text-navy">
-                    {d.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {d.text}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
         </div>
       </section>
 

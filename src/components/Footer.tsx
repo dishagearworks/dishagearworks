@@ -30,7 +30,7 @@ export function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-steel">
             {siteConfig.footerTagline} {siteConfig.businessType} in Nabha,
             Punjab — trusted by {siteConfig.repeatClients} repeat clients across
-            India and abroad since {siteConfig.since}.
+            India since {siteConfig.since}.
           </p>
           <span className="label-mono mt-6 inline-flex items-center gap-2 rounded-sm border border-orange/30 bg-orange/10 px-3 py-1.5 text-orange">
             <GearIcon className="h-4 w-4" /> Since {siteConfig.since}

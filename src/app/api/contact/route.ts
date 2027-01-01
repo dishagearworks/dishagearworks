@@ -12,8 +12,13 @@ const TO_EMAIL =
 const FROM_EMAIL =
   process.env.CONTACT_FROM_EMAIL || "DISHA GEARWORKS <website@dishagearworks.in>";
 
-const MAX = { name: 120, company: 160, phone: 40, email: 160, product: 160, quantity: 60, message: 5000 };
+const MAX = { name: 120, company: 160, phone: 40, email: 160, country: 80, product: 160, quantity: 60, message: 5000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Drawing upload limits — kept in sync with the client-side check in InquiryForm.
+const MAX_FILE_MB = 4;
+const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
+const ALLOWED_EXT = ["pdf", "jpg", "jpeg", "png", "dwg", "step", "stp"];
 
 const clean = (v: unknown, max: number) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -23,10 +28,50 @@ const escapeHtml = (s: string) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!)
   );
 
+type Attachment = { filename: string; content: string };
+
 export async function POST(req: Request) {
-  let data: Record<string, unknown>;
+  // Accept both multipart/form-data (with optional drawing) and legacy JSON.
+  const contentType = req.headers.get("content-type") || "";
+  let data: Record<string, unknown> = {};
+  let attachment: Attachment | null = null;
+
   try {
-    data = await req.json();
+    if (contentType.includes("multipart/form-data")) {
+      const form = await req.formData();
+      const fields = [
+        "name", "company", "phone", "email", "country",
+        "product", "quantity", "message", "company_website", "formStartedAt",
+      ];
+      for (const k of fields) {
+        const v = form.get(k);
+        if (typeof v === "string") data[k] = v;
+      }
+
+      const file = form.get("drawing");
+      if (file instanceof File && file.size > 0) {
+        const ext = file.name.split(".").pop()?.toLowerCase() || "";
+        if (!ALLOWED_EXT.includes(ext)) {
+          return NextResponse.json(
+            { ok: false, error: "Unsupported file type. Please upload a PDF, JPG, PNG, DWG or STEP file." },
+            { status: 400 }
+          );
+        }
+        if (file.size > MAX_FILE_BYTES) {
+          return NextResponse.json(
+            { ok: false, error: `File is over ${MAX_FILE_MB} MB. Please send it on WhatsApp or email.` },
+            { status: 400 }
+          );
+        }
+        const buf = Buffer.from(await file.arrayBuffer());
+        attachment = {
+          filename: file.name.slice(0, 200),
+          content: buf.toString("base64"),
+        };
+      }
+    } else {
+      data = await req.json();
+    }
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
@@ -48,6 +93,7 @@ export async function POST(req: Request) {
   const company = clean(data.company, MAX.company);
   const phone = clean(data.phone, MAX.phone);
   const email = clean(data.email, MAX.email);
+  const country = clean(data.country, MAX.country);
   const product = clean(data.product, MAX.product);
   const quantity = clean(data.quantity, MAX.quantity);
   const message = clean(data.message, MAX.message);
@@ -55,10 +101,11 @@ export async function POST(req: Request) {
   const errors: string[] = [];
   if (!name) errors.push("name");
   if (!phone) errors.push("phone");
+  if (!country) errors.push("country");
   if (!email || !EMAIL_RE.test(email)) errors.push("email");
   if (errors.length) {
     return NextResponse.json(
-      { ok: false, error: "Please fill in your name, a valid email and phone number." },
+      { ok: false, error: "Please fill in your name, country, a valid email and phone number." },
       { status: 400 }
     );
   }
@@ -77,10 +124,12 @@ export async function POST(req: Request) {
   const rows: [string, string][] = [
     ["Name", name],
     ["Company", company || "—"],
+    ["Country", country],
     ["Phone", phone],
     ["Email", email],
     ["Product Requirement", product || "—"],
     ["Quantity", quantity || "—"],
+    ["Drawing / Sample", attachment ? attachment.filename : "—"],
   ];
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;color:#1a1815;max-width:600px">
@@ -96,6 +145,7 @@ export async function POST(req: Request) {
       </table>
       <p style="font-size:14px;margin:18px 0 4px;color:#555"><strong>Message</strong></p>
       <p style="font-size:14px;white-space:pre-wrap;margin:0">${escapeHtml(message || "—")}</p>
+      ${attachment ? `<p style="font-size:13px;margin:18px 0 0;color:#555">A drawing / sample file is attached: <strong>${escapeHtml(attachment.filename)}</strong>.</p>` : ""}
       <p style="font-size:13px;margin:24px 0 0;color:#888">You can reply directly to this email to respond to ${escapeHtml(name)}.<br>Submitted via the contact form on dishagearworks.in</p>
     </div>
   `;
@@ -103,6 +153,7 @@ export async function POST(req: Request) {
     `Hello DISHA GEARWORKS team,\n\nYou have received a new enquiry from the website contact form.\n\n` +
     rows.map(([k, v]) => `${k}: ${v}`).join("\n") +
     `\n\nMessage:\n${message || "—"}\n\n` +
+    (attachment ? `A drawing / sample file is attached: ${attachment.filename}.\n\n` : "") +
     `Reply directly to this email to respond to ${name}.\nSubmitted via the contact form on dishagearworks.in`;
 
   try {
@@ -119,6 +170,7 @@ export async function POST(req: Request) {
         subject: `New website enquiry${product ? ` — ${product}` : ""} from ${name}`,
         html,
         text,
+        ...(attachment ? { attachments: [attachment] } : {}),
         // Unique ref stops Gmail/Outlook from collapsing separate enquiries
         // into one thread, and gives each message a clean identity.
         headers: { "X-Entity-Ref-ID": crypto.randomUUID() },

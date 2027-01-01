@@ -6,12 +6,12 @@ const reasons = [
   {
     icon: "clock",
     title: "Established Legacy Since 1976",
-    text: "Nearly five decades of manufacturing expertise trusted by agricultural machinery makers.",
+    text: "50 years of manufacturing expertise trusted by agricultural machinery makers.",
   },
   {
     icon: "users",
     title: "400+ Loyal Repeat Customers",
-    text: "A large base of repeat clients across India and abroad who rely on us order after order.",
+    text: "A large base of repeat clients across India who rely on us order after order.",
   },
   {
     icon: "precision",

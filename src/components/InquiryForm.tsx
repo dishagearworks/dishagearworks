@@ -16,52 +16,99 @@ const inputClass =
 const labelClass =
   "mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-navy/70";
 
+// Drawing upload constraints — kept in sync with the server-side check in
+// /api/contact. Extension-based (DWG/STEP have inconsistent MIME types).
+const MAX_FILE_MB = 4;
+const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
+const ALLOWED_EXT = ["pdf", "jpg", "jpeg", "png", "dwg", "step", "stp"];
+const FILE_ACCEPT =
+  ".pdf,.jpg,.jpeg,.png,.dwg,.step,.stp,application/pdf,image/jpeg,image/png";
+
 /**
  * Inquiry form. Submits directly to the secure /api/contact route, which
  * emails the enquiry to {siteConfig.email} via Resend. Includes client +
  * server validation, a hidden honeypot and a submit-time trap for spam,
- * and clear success / error states.
+ * an optional drawing attachment, and clear success / error states.
  */
 export function InquiryForm() {
   const params = useSearchParams();
   const presetProduct = params.get("product") ?? "";
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [fileName, setFileName] = useState("");
   // Timestamp when the form was first rendered — used by the API time-trap.
   const startedAt = useRef(Date.now());
+
+  function validateFile(file: File): string | null {
+    const ext = file.name.split(".").pop()?.toLowerCase() || "";
+    if (!ALLOWED_EXT.includes(ext)) {
+      return "Unsupported file type. Please upload a PDF, JPG, PNG, DWG or STEP file.";
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      return `File is over ${MAX_FILE_MB} MB. Please send it on WhatsApp or email.`;
+    }
+    return null;
+  }
+
+  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.currentTarget.files?.[0];
+    if (!file) {
+      setFileName("");
+      return;
+    }
+    const err = validateFile(file);
+    if (err) {
+      setStatus("error");
+      setErrorMsg(err);
+      e.currentTarget.value = "";
+      setFileName("");
+      return;
+    }
+    if (status === "error") setStatus("idle");
+    setErrorMsg("");
+    setFileName(file.name);
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "submitting") return;
 
-    const fd = new FormData(e.currentTarget);
-    const payload = {
-      name: (fd.get("name") as string) || "",
-      company: (fd.get("company") as string) || "",
-      phone: (fd.get("phone") as string) || "",
-      email: (fd.get("email") as string) || "",
-      product: (fd.get("product") as string) || "",
-      quantity: (fd.get("quantity") as string) || "",
-      message: (fd.get("message") as string) || "",
-      // spam protection
-      company_website: (fd.get("company_website") as string) || "",
-      formStartedAt: startedAt.current,
-    };
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+
+    // Client-side file guard (re-checked on the server too).
+    const file = fd.get("drawing");
+    if (file instanceof File && file.size > 0) {
+      const err = validateFile(file);
+      if (err) {
+        setStatus("error");
+        setErrorMsg(err);
+        return;
+      }
+    } else {
+      // Drop an empty file part so the request stays clean.
+      fd.delete("drawing");
+    }
+
+    fd.set("formStartedAt", String(startedAt.current));
 
     setStatus("submitting");
     setErrorMsg("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: fd, // multipart/form-data — browser sets the boundary header
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         setStatus("success");
+        setFileName("");
+        form.reset();
         track("generate_lead_form_submit", {
           form: "contact_inquiry",
-          product: payload.product || undefined,
+          product: (fd.get("product") as string) || undefined,
+          country: (fd.get("country") as string) || undefined,
+          has_attachment: Boolean(file instanceof File && file.size > 0),
         });
       } else {
         setStatus("error");
@@ -150,7 +197,7 @@ export function InquiryForm() {
             type="tel"
             required
             className={inputClass}
-            placeholder="+91 ..."
+            placeholder="Include country code"
           />
         </div>
 
@@ -165,6 +212,19 @@ export function InquiryForm() {
             required
             className={inputClass}
             placeholder="you@example.com"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="country" className={labelClass}>
+            Country <span className="text-orange-600">*</span>
+          </label>
+          <input
+            id="country"
+            name="country"
+            required
+            className={inputClass}
+            placeholder="e.g. India"
           />
         </div>
 
@@ -197,6 +257,23 @@ export function InquiryForm() {
             className={inputClass}
             placeholder="e.g. 500 pcs"
           />
+        </div>
+
+        <div>
+          <label htmlFor="drawing" className={labelClass}>
+            Drawing / Sample (optional)
+          </label>
+          <input
+            id="drawing"
+            name="drawing"
+            type="file"
+            accept={FILE_ACCEPT}
+            onChange={handleFileChange}
+            className="block w-full cursor-pointer rounded-md border border-navy/15 bg-steel-light/50 text-sm text-navy transition-colors file:mr-4 file:cursor-pointer file:border-0 file:bg-navy/5 file:px-4 file:py-3 file:text-[13px] file:font-medium file:text-navy hover:file:bg-navy/10 focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/30"
+          />
+          <p className="mt-1.5 text-[11px] text-slate-500">
+            {fileName ? `Attached: ${fileName}` : `PDF, JPG, PNG, DWG or STEP — max ${MAX_FILE_MB} MB.`}
+          </p>
         </div>
 
         <div className="sm:col-span-2">
