@@ -59,6 +59,10 @@ const terms: { title: string; text: string }[] = [
     title: "Registration",
     text: "Registered Indian exporter (IEC holder).",
   },
+  {
+    title: "Inspection",
+    text: "Dimensional inspection report available on request.",
+  },
 ];
 
 const process = [

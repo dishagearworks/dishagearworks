@@ -41,6 +41,19 @@ const process = [
   { step: "04", title: "Inspect & Dispatch", text: "Finished parts are inspected, finished and packed for safe delivery." },
 ];
 
+// Inspection equipment list for the Precision & Quality Inspection section.
+const inspectionEquipment: { tool: string; use: string }[] = [
+  { tool: "Micrometers (0.001 mm reading)", use: "outside diameters, thickness" },
+  { tool: "Bore gauges (0.001 mm reading)", use: "bores and bearing seats" },
+  { tool: "Go/no-go gauges", use: "fast, consistent checks across the batch" },
+  { tool: "Dial indicators", use: "runout and alignment" },
+];
+
+// Real inspection photos only — add entries here when available. The photo
+// grid below renders ONLY when this has items, so there is never an empty box
+// or a stock placeholder.
+const inspectionPhotos: { src: string; alt: string }[] = [];
+
 export default function CapabilitiesPage() {
   return (
     <>
@@ -225,6 +238,71 @@ export default function CapabilitiesPage() {
       <IsoCertification />
 
       <MaterialsSection />
+
+      {/* Precision & Quality Inspection */}
+      <section
+        id="precision"
+        className="scroll-mt-28 bg-steel-light py-16 sm:py-20"
+        aria-labelledby="precision-heading"
+      >
+        <div className="container-x">
+          <span className="mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-orange-600">
+            <span className="h-px w-6 bg-orange" /> Quality
+          </span>
+          <h2
+            id="precision-heading"
+            className="font-heading text-3xl font-bold leading-tight text-navy sm:text-4xl"
+          >
+            Precision and Quality Inspection
+          </h2>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600">
+            We hold tolerances down to ±0.005 mm (5 microns) on selected
+            critical dimensions of bearing housings, gearbox parts and shafts.
+            We maintain this across the full batch, not only on samples. The
+            tolerance for each part is agreed from your drawing.
+          </p>
+
+          <h3 className="mt-8 font-heading text-lg font-semibold text-navy">
+            Inspection equipment
+          </h3>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:max-w-4xl">
+            {inspectionEquipment.map((e) => (
+              <li
+                key={e.tool}
+                className="flex items-start gap-2.5 text-sm text-navy"
+              >
+                <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+                <span>
+                  <strong className="font-semibold">{e.tool}:</strong> {e.use}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-slate-500">
+            Our measuring instruments are calibrated. Dimensional inspection
+            reports are available on request.
+          </p>
+
+          {inspectionPhotos.length > 0 && (
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {inspectionPhotos.map((photo) => (
+                <div
+                  key={photo.src}
+                  className="overflow-hidden rounded-2xl border border-navy/10 shadow-card"
+                >
+                  <SmartImage
+                    src={photo.src}
+                    alt={photo.alt}
+                    ratio="aspect-[4/3]"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
 
       <CTASection />
     </>

@@ -399,6 +399,7 @@ export const products: Product[] = [
       "Machined bearing seat",
       "Machined and painted finish",
       "Inspection with standard / custom measuring tools",
+      "Bearing seats machined to tolerances down to ±0.005 mm, as per drawing.",
     ],
     customManufacturing:
       "Bearing housings can be manufactured as per sample, drawing, bearing number, mounting hole pattern, seat dimensions and fitment requirement.",
@@ -471,6 +472,7 @@ export const products: Product[] = [
       "Housing: cast iron",
       "Machined and inspected before dispatch",
       "Carburizing available for selected gearbox parts",
+      "Critical bores and shaft fits machined to tolerances down to ±0.005 mm, as per drawing.",
     ],
     customManufacturing:
       "DISHA GEARWORKS can manufacture and supply 5 Speed GDR Gearbox assemblies as per sample, drawing or custom order requirement. Buyers can share product photos, old samples, technical drawings or application details for quotation.",
@@ -544,6 +546,7 @@ export const products: Product[] = [
       "Housing / body material: cast iron",
       "Machined, inspected and assembly-tested before dispatch",
       "Surface finish as per component requirement",
+      "Critical bores and shaft fits machined to tolerances down to ±0.005 mm, as per drawing.",
     ],
     customManufacturing:
       "DISHA GEARWORKS can manufacture 4 Speed GDR Gearbox assemblies as per sample, drawing and custom requirement. This is useful for old/discontinued applications, replacement needs and bulk supply enquiries.",
@@ -638,6 +641,7 @@ export const products: Product[] = [
       "Shafts: EN8",
       "Bearings included in full assembly",
       "Machined and painted finish as required",
+      "Critical bores and shaft fits machined to tolerances down to ±0.005 mm, as per drawing.",
     ],
     customManufacturing:
       "DISHA GEARWORKS can supply the reduction body as a complete assembly or as body-only, based on sample, drawing, product photo or order requirement.",
@@ -817,6 +821,7 @@ export const products: Product[] = [
       "CNC turning and grinding",
       "Keyway, threading, slotting and drilling as required",
       "Machined finish; painted finish if applicable to part type",
+      "Critical diameters held to tolerances down to ±0.005 mm, as per drawing.",
     ],
     customManufacturing:
       "Shafts can be manufactured as per sample, drawing, worn-out part, application requirement or custom size. Buyers should share diameter, length, bearing seat dimensions, keyway/spline details and quantity requirement.",

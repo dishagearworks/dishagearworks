@@ -121,6 +121,15 @@ export default function HomePage() {
                 OEM &amp; contract manufacturing
               </Link>
             </p>
+            <p className="mt-4 text-sm text-steel">
+              <Link
+                href="/capabilities#precision"
+                className="font-medium text-orange-600 transition-colors hover:text-orange-700"
+              >
+                Tolerances down to ±0.005 mm on selected critical dimensions,
+                checked with calibrated instruments.
+              </Link>
+            </p>
           </div>
         </div>
       </section>
