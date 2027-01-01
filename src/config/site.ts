@@ -52,7 +52,17 @@ export const siteConfig = {
     line1: "Patiala Road, Nabha",
     line2: "Punjab, India - 147201",
     full: "Patiala Road, Nabha, Punjab, India - 147201",
+    // Contact-page address with nearest landmark.
+    withLandmark:
+      "Patiala Road, opposite Capital Finance Bank, Nabha, Punjab, India - 147201",
   },
+
+  // Google Business Profile map. `mapUrl` is the shareable place link (used for
+  // address links, the "Open in Google Maps" button and schema hasMap);
+  // `mapEmbed` is the cid-based embed that shows the exact business pin.
+  mapUrl: "https://maps.app.goo.gl/x6jPMCsojku9TzmL9",
+  mapEmbed:
+    "https://maps.google.com/maps?cid=14583182982399848638&hl=en&z=16&output=embed",
 
   businessType: "Manufacturer of Agricultural Machinery Spare Parts",
   industry: "Agricultural Machinery Spare Parts Manufacturing",
@@ -79,8 +89,9 @@ export const siteConfig = {
   url: "https://dishagearworks.in",
   // Default social-share / Open Graph image (landscape hero, ~1.91:1 friendly).
   ogImage: "/images/hero/combine-sunset.jpg",
-  // Approx. geo-coordinates of the works (Nabha, Punjab) for LocalBusiness schema.
-  geo: { latitude: 30.3746, longitude: 76.1419 },
+  // Exact geo-coordinates of the works (from the Google Business listing) for
+  // LocalBusiness schema.
+  geo: { latitude: 30.3797458, longitude: 76.1614513 },
   description:
     "Agricultural machinery spare parts manufacturer since 1976 — sprockets, pulleys, gears, shafts, bearing housings and custom CNC components. 400+ repeat clients.",
   keywords: [

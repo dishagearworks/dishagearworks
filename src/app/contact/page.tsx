@@ -54,7 +54,17 @@ const details = [
   {
     icon: MapPinIcon,
     label: "Location",
-    value: siteConfig.address.full,
+    value: (
+      <a
+        href={siteConfig.mapUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-heading text-base font-medium text-navy transition-colors hover:text-orange"
+      >
+        {siteConfig.address.withLandmark}
+      </a>
+    ),
+    href: undefined as string | undefined,
   },
 ];
 
@@ -171,11 +181,22 @@ export default function ContactPage() {
             <div className="overflow-hidden rounded-3xl border border-slate-200 shadow-card">
               <iframe
                 title="DISHA GEARWORKS location — Nabha, Punjab"
-                src="https://www.google.com/maps?q=Nabha,Punjab,India&output=embed"
+                src={siteConfig.mapEmbed}
                 className="h-[360px] w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
+            </div>
+            <div className="mt-5 text-center">
+              <a
+                href={siteConfig.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-navy/15 bg-white px-5 py-3 font-heading text-sm font-semibold text-navy shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-orange/40 hover:text-orange"
+              >
+                <MapPinIcon className="h-4 w-4 text-orange" />
+                Open in Google Maps
+              </a>
             </div>
           </FadeIn>
         </div>

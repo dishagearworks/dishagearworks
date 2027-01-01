@@ -130,11 +130,16 @@ export function Footer() {
           <ul className="mt-5 space-y-4 text-sm text-steel">
             <li className="flex gap-3">
               <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-orange" />
-              <span>
+              <a
+                href={siteConfig.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-orange"
+              >
                 {siteConfig.address.line1}
                 <br />
                 {siteConfig.address.line2}
-              </span>
+              </a>
             </li>
             <li className="flex gap-3">
               <MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-orange" />

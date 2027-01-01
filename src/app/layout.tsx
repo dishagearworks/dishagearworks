@@ -134,6 +134,7 @@ export default function RootLayout({
         image: `${siteConfig.url}${siteConfig.ogImage}`,
         slogan: siteConfig.tagline,
         address: postalAddress,
+        hasMap: siteConfig.mapUrl,
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",
@@ -159,6 +160,7 @@ export default function RootLayout({
         foundingDate: String(siteConfig.since),
         parentOrganization: { "@id": orgId },
         address: postalAddress,
+        hasMap: siteConfig.mapUrl,
         geo: {
           "@type": "GeoCoordinates",
           latitude: siteConfig.geo.latitude,
