@@ -25,6 +25,9 @@ export type Product = {
   image: string;
   /** Descriptive alt text for the product image. */
   imageAlt: string;
+  /** Optional small caption shown under the product image on the detail page
+   *  (e.g. to flag that a render is an illustration, not the exact part). */
+  imageNote?: string;
   /** For transparent / background-removed images: show contained (no crop). */
   imageContain?: boolean;
   /** Optional additional product views (same product, different angles). */
@@ -750,9 +753,10 @@ export const products: Product[] = [
     heading: "CNC Machined Shafts for Combine Harvesters and Tractors",
     description:
       "EN8 shafts for combine harvesters and tractors, manufactured from 30 mm to 60 mm diameter and up to 6 feet length with turning, grinding, keyway, slotting and threading options. EN15 axle shafts (42 mm, 16 splines, 10–37 inch) are also made.",
-    image: "/images/products/shafts.png",
+    image: "/images/products/shafts.jpg",
     imageAlt:
-      "EN8 CNC machined shaft for combine harvester and tractor by DISHA GEARWORKS, Punjab India",
+      "Illustration of a stepped steel shaft with keyway and splined end",
+    imageNote: "Illustration. Actual part made to your drawing or sample.",
     metaTitle: "EN8 Shaft Manufacturer for Combine Harvesters & Tractors | DISHA GEARWORKS",
     metaDescription:
       "EN8 shafts from 30–60 mm diameter and up to 6 ft length with CNC turning, grinding, keyway and threading options. Plus EN15 axle shafts — 42 mm, 16 splines, 10–37 in.",
@@ -834,9 +838,10 @@ export const products: Product[] = [
     heading: "Hubs for Combine Harvesters, Tractors and Agricultural Implements",
     description:
       "Custom hubs for combine harvesters, tractors and implements, manufactured in MS, cast iron and EN8 with keyway, spline, bolt hole and custom mounting options.",
-    image: "/images/products/hubs.png",
+    image: "/images/products/hubs.jpg",
     imageAlt:
-      "Custom machined hub for combine harvester and tractor by DISHA GEARWORKS, Punjab India",
+      "Illustration of a flanged steel hub with bolt holes",
+    imageNote: "Illustration. Actual part made to your drawing or sample.",
     metaTitle: "Agricultural Machinery Hub Manufacturer | DISHA GEARWORKS Punjab India",
     metaDescription:
       "Custom hubs for combine harvesters, tractors and implements in MS, CI and EN8 with bore, keyway, spline and bolt hole options.",
@@ -1042,9 +1047,10 @@ export const products: Product[] = [
     heading: "Custom Sleeves for Gearbox, Shaft and Bearing Support Applications",
     description:
       "Custom sleeves for shaft support, bearing support, spacing and protection applications, manufactured as per sample, drawing and requirement.",
-    image: "/images/products/sleeves.png",
+    image: "/images/products/sleeves.jpg",
     imageAlt:
-      "Custom machined sleeve for agricultural machinery by DISHA GEARWORKS, Punjab India",
+      "Illustration of a grooved steel sleeve",
+    imageNote: "Illustration. Actual part made to your drawing or sample.",
     metaTitle: "Custom Sleeve Manufacturer for Agricultural Machinery | DISHA GEARWORKS",
     metaDescription:
       "Custom sleeves for gearbox, shaft, bearing and spacer applications manufactured as per sample, drawing and requirement in Punjab, India.",
@@ -1142,9 +1148,10 @@ export const products: Product[] = [
     heading: "Combine Harvester Spare Parts Manufacturer in Punjab, India",
     description:
       "Combine harvester components including gearbox parts, sprockets, pulleys, shafts, housings, bushes, sleeves, reduction assemblies, axles and speed changers.",
-    image: "/images/products/combine-harvester-components.png",
+    image: "/images/products/combine-harvester-components.jpg",
     imageAlt:
-      "Combine harvester spare parts manufactured by DISHA GEARWORKS in Punjab, India",
+      "Illustration of a sprocket, pulley, hub, sleeve and shaft for combine harvesters",
+    imageNote: "Illustration. Actual part made to your drawing or sample.",
     metaTitle: "Combine Harvester Spare Parts Manufacturer in Punjab India | DISHA GEARWORKS",
     metaDescription:
       "Combine harvester spare parts including gearbox parts, sprockets, pulleys, shafts, housings, bushes, axles and assemblies.",

@@ -196,6 +196,9 @@ export default function ProductDetailPage({ params }: Params) {
                 />
               </div>
             )}
+            {product.imageNote && (
+              <p className="mt-3 text-xs text-slate-500">{product.imageNote}</p>
+            )}
           </div>
 
           <div>
